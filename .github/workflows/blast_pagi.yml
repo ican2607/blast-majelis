@@ -2,8 +2,8 @@ name: Blast Donasi Terjadwal
 
 on:
   schedule:
-    # Jadwal otomatis: Kamis, 17 Desember 2026 pukul 11:09 WIB (UTC: 9 4 17 12 *)
-    - cron: '9 4 17 12 *'
+    # Jadwal otomatis: Kamis, 17 Desember 2026 pukul 11:11 WIB (UTC: 11 4 17 12 *)
+    - cron: '11 4 17 12 *'
   workflow_dispatch: # Tombol manual untuk tes kirim sekarang
 
 jobs:
