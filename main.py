@@ -1,4 +1,5 @@
 import os
+import time
 import requests
 
 token = os.environ.get("WA_TOKEN")
@@ -9,19 +10,16 @@ with open("campaign/pesan.txt", "r", encoding="utf-8") as f:
 
 url = "https://api.fonnte.com/send"
 headers = {"Authorization": token}
+
+# Pakai URL raw GitHub langsung + anti-cache (?t=...)
+poster_url = f"https://raw.githubusercontent.com/ican2607/blast-majelis/main/campaign/poster.jpg?t={int(time.time())}"
+
 data = {
     "target": target,
     "message": pesan,
+    "url": poster_url,
 }
 
-poster_path = "campaign/poster.jpg"
-if os.path.exists(poster_path):
-    print("Poster ditemukan! Mengirim bersama gambar...")
-    with open(poster_path, "rb") as img:
-        files = {"file": ("poster.jpg", img, "image/jpeg")}
-        response = requests.post(url, headers=headers, data=data, files=files)
-else:
-    print("Poster TIDAK ditemukan di:", poster_path)
-    response = requests.post(url, headers=headers, data=data)
-
+response = requests.post(url, headers=headers, data=data)
+print("Poster URL:", poster_url)
 print("Status WA:", response.text)
