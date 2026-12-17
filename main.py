@@ -1,31 +1,27 @@
 import os
 import requests
 
-# Sementara hanya ambil data WA dari GitHub Secrets
-WA_TOKEN = os.environ["WA_TOKEN"]
-WA_GROUP_ID = os.environ["WA_GROUP_ID"]
+token = os.environ.get("WA_TOKEN")
+target = os.environ.get("WA_GROUP_ID")
 
+# Baca teks pesan
 with open("campaign/pesan.txt", "r", encoding="utf-8") as f:
-    isi_pesan = f.read()
+    pesan = f.read()
 
+url = "https://api.fonnte.com/send"
+headers = {"Authorization": token}
+data = {
+    "target": target,
+    "message": pesan,
+}
+
+# Kirim beserta file poster jika ada
 poster_path = "campaign/poster.jpg"
+if os.path.exists(poster_path):
+    with open(poster_path, "rb") as img:
+        files = {"file": ("poster.jpg", img, "image/jpeg")}
+        response = requests.post(url, headers=headers, data=data, files=files)
+else:
+    response = requests.post(url, headers=headers, data=data)
 
-
-def kirim_wa_grup():
-    url = "https://api.fonnte.com/send"
-    headers = {"Authorization": WA_TOKEN}
-    payload = {
-        "target": WA_GROUP_ID,
-        "message": isi_pesan,
-    }
-    if os.path.exists(poster_path):
-        with open(poster_path, "rb") as img:
-            files = {"file": ("poster.jpg", img, "image/jpeg")}
-            res = requests.post(url, headers=headers, data=payload, files=files)
-    else:
-        res = requests.post(url, headers=headers, data=payload)
-    print("Status WA:", res.text)
-
-
-if __name__ == "__main__":
-    kirim_wa_grup()
+print("Status WA:", response.text)
