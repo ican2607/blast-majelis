@@ -2,9 +2,8 @@ name: Blast Donasi Terjadwal
 
 on:
   schedule:
-    # FORMAT CRON: 'menit jam * * *' (dalam waktu UTC)
-    # Jam 05:00 WIB = 22:00 UTC (hari sebelumnya)
-    - cron: '0 22 * * *'
+    # Jadwal otomatis: Setiap Kamis pukul 09:36 WIB (UTC: 36 2 * * 4)
+    - cron: '36 2 * * 4'
   workflow_dispatch: # Tombol manual untuk tes kirim sekarang
 
 jobs:
