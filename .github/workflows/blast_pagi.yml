@@ -1,32 +1,5 @@
-name: Blast Donasi Terjadwal
-
-on:
-  schedule:
-    # FORMAT CRON: 'menit jam * * *' (dalam waktu UTC)
-    # Jam 05:00 WIB = 22:00 UTC (hari sebelumnya)
-    - cron: '0 22 * * *'
-  workflow_dispatch: # Tombol manual untuk tes kirim sekarang
-
-jobs:
-  kirim-pesan:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Ambil kode & file campaign
-        uses: actions/checkout@v4
-
-      - name: Siapkan Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-
-      - name: Install library requests
-        run: pip install requests
-
-      - name: Jalankan skrip blast
+- name: Jalankan skrip blast
         env:
-          OUTLOOK_EMAIL: ${{ secrets.OUTLOOK_EMAIL }}
-          OUTLOOK_PASSWORD: ${{ secrets.OUTLOOK_PASSWORD }}
-          TARGET_EMAILS: ${{ secrets.TARGET_EMAILS }}
           WA_TOKEN: ${{ secrets.WA_TOKEN }}
           WA_GROUP_ID: ${{ secrets.WA_GROUP_ID }}
         run: python main.py
